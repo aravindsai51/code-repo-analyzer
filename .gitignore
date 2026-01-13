@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Configuration with secrets - NEVER COMMIT
+backend/config/repo_config.yaml
+
+# Keep the example config
+!backend/config/repo_config.example.yaml
+
+# Cloned repositories (can be large)
+backend/repos/
+
+# ChromaDB data
+backend/chroma_data/
+
+# Model files (large)
+backend/models/*.gguf
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node.js
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/

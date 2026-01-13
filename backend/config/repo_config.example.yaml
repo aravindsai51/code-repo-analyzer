@@ -1,0 +1,110 @@
+# =============================================================================
+# Code Repository Analyzer - Configuration File
+# =============================================================================
+# IMPORTANT: Copy this file to 'repo_config.yaml' and fill in your values.
+# Never commit repo_config.yaml with real credentials!
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# GitLab Repository Configuration
+# -----------------------------------------------------------------------------
+gitlab:
+  # The HTTPS clone URL of your repository
+  clone_url: "https://gitlab.com/your-org/your-java-repo.git"
+  
+  # Branch to analyze
+  branch: "main"
+  
+  # GitLab username
+  username: "your-username"
+  
+  # GitLab Personal Access Token (recommended) or password
+  # Create token at: GitLab → Settings → Access Tokens
+  # Required scopes: read_repository
+  password: "your-personal-access-token"
+  
+  # Local directory to clone the repo into (relative to backend/)
+  local_path: "repos/analyzed-repo"
+
+# -----------------------------------------------------------------------------
+# Oracle Database Configuration (Optional)
+# -----------------------------------------------------------------------------
+# Set enabled: false if you don't want database schema analysis
+oracle:
+  enabled: false
+  host: "your-oracle-host.example.com"
+  port: 1521
+  service_name: "ORCL"
+  username: "db_user"
+  password: "db_password"
+
+# -----------------------------------------------------------------------------
+# Analysis Configuration
+# -----------------------------------------------------------------------------
+analysis:
+  # File extensions to analyze
+  include_extensions:
+    - ".java"
+    - ".xml"
+    - ".yaml"
+    - ".yml"
+    - ".properties"
+  
+  # Directories to exclude from analysis
+  exclude_dirs:
+    - "target"
+    - "build"
+    - ".git"
+    - ".idea"
+    - "node_modules"
+  
+  # Maximum file size to analyze (in KB)
+  max_file_size_kb: 500
+
+# -----------------------------------------------------------------------------
+# LLM Configuration
+# -----------------------------------------------------------------------------
+llm:
+  # Model to use (will be downloaded from Hugging Face on first run)
+  model_name: "TheBloke/Mistral-7B-Instruct-v0.2-GGUF"
+  model_file: "mistral-7b-instruct-v0.2.Q4_K_M.gguf"
+  
+  # Context window size (tokens)
+  context_size: 4096
+  
+  # Number of CPU threads to use (0 = auto)
+  n_threads: 0
+  
+  # GPU layers to offload (0 = CPU only)
+  n_gpu_layers: 0
+
+# -----------------------------------------------------------------------------
+# Vector Database Configuration
+# -----------------------------------------------------------------------------
+vector_db:
+  # Directory to store ChromaDB data
+  persist_directory: "chroma_data"
+  
+  # Collection name for code embeddings
+  collection_name: "code_embeddings"
+
+# -----------------------------------------------------------------------------
+# Server Configuration  
+# -----------------------------------------------------------------------------
+server:
+  host: "127.0.0.1"
+  port: 8000
+  reload: true  # Auto-reload on code changes (dev only)
+
+# -----------------------------------------------------------------------------
+# Log Analysis Configuration
+# -----------------------------------------------------------------------------
+log_analysis:
+  # SSH connection timeout (seconds)
+  ssh_timeout: 30
+  
+  # Maximum log lines to fetch
+  max_log_lines: 10000
+  
+  # Log4j pattern (customize based on your log format)
+  log_pattern: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
