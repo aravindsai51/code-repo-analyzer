@@ -10,6 +10,7 @@ Extracts tables from:
 """
 
 import logging
+import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -366,7 +367,3 @@ def find_sql_files(repo_path: Path) -> Dict[str, List[Path]]:
                 result['liquibase'].append(file_path)
     
     return result
-
-
-# Fix: Import os at the top level for find_sql_files
-import os
