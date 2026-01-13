@@ -1,0 +1,14 @@
+# Clone the repo
+git clone https://github.com/aravindsai51/code-repo-analyzer.git
+cd code-repo-analyzer
+# Setup backend
+cd backend
+pip install -r requirements.txt
+cp config/repo_config.example.yaml config/repo_config.yaml
+nano config/repo_config.yaml  # Edit with your GitLab details
+# Run backend (use screen/tmux for persistence)
+./run.sh
+# In another session - run frontend
+cd ../frontend
+npm install
+npm run dev -- --host 0.0.0.0  # Allow network access
